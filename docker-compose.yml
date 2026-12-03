@@ -1,0 +1,46 @@
+---
+# Toolkit container: every dependency (Terraform, Ansible, Taskfile, Bash tooling,
+# the Markdown checks) lives here, not on the host. Run each command in a throwaway
+# container, which is removed when the command exits:
+#   docker compose run --rm -T toolkit <cmd>
+# Nothing stays running between commands, so there is nothing to take down. VS Code
+# keeps a container only while a window is attached (.devcontainer/devcontainer.json).
+# Rationale: docs/decisions.md DEC-9.
+services:
+  toolkit:
+    build:
+      context: .devcontainer
+    image: lw-patch-demo-toolkit:local
+    working_dir: /workspaces/lw-patch-demo
+    # Docker's default bridge network, so `run` creates no per-checkout network
+    # that would outlive the container.
+    network_mode: bridge
+    # Local secrets (gitignored). Optional, so the container starts before .env exists.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SSH_AUTH_SOCK: /run/host-services/ssh-auth.sock
+    volumes:
+      - .:/workspaces/lw-patch-demo
+      # Docker Desktop's forwarded host SSH agent. git push and Ansible's SSH
+      # connections use the keys loaded on the host; no key is copied in.
+      - /run/host-services/ssh-auth.sock:/run/host-services/ssh-auth.sock
+      # The next two are long-form with create_host_path: false. With the short
+      # form, a missing file makes Docker create a directory at that host path,
+      # which breaks git or ssh on the host; this way the container fails to start.
+      # Git identity for commits made inside the container.
+      - type: bind
+        source: ${HOME}/.gitconfig
+        target: /root/.gitconfig
+        read_only: true
+        bind:
+          create_host_path: false
+      # Host keys, read-only: an unknown host key fails instead of being trusted
+      # on first use. Record a new host from the host first (ssh to it once).
+      - type: bind
+        source: ${HOME}/.ssh/known_hosts
+        target: /root/.ssh/known_hosts
+        read_only: true
+        bind:
+          create_host_path: false

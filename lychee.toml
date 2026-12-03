@@ -1,0 +1,12 @@
+# lychee settings. It checks the repo's Markdown links, and the #anchors they
+# point at. Run it from the repo root:
+#   docker compose run --rm -T toolkit lychee .
+#
+# Offline: only links inside the repo are checked. External sites go down or
+# rate-limit for reasons that have nothing to do with a change.
+offline = true
+include_fragments = "anchor-only"
+no_progress = true
+
+# plans/ is gitignored scratch.
+exclude_path = ["plans", ".terraform", "ansible/collections"]

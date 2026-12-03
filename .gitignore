@@ -1,0 +1,44 @@
+# Agent scratch plans (not committed)
+plans/
+
+# Local secrets; .env.example is the committed template
+.env
+
+# Personal agent and editor config
+.claude/settings.local.json
+.aider*
+.cursor/
+.vscode/
+
+# macOS
+.DS_Store
+
+# Terraform: .terraform.lock.hcl IS committed
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*.tfplan
+tfplan
+.terraformrc
+terraform.rc
+
+# Ansible (.ansible/ is ansible-lint's cache)
+.ansible/
+ansible/collections/
+*.retry
+.vault_pass*
+.vault-password*
+vault-password*
+
+# Python tooling
+__pycache__/
+.venv/
+
+# Frames and builds from the demo-video skill (screens may show secrets)
+.scratch-screenshots/

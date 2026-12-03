@@ -1,0 +1,3 @@
+shell=bash
+external-sources=true
+enable=require-double-brackets,check-set-e-suppressed,check-extra-masked-returns,deprecate-which

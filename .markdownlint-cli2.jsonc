@@ -1,0 +1,34 @@
+// markdownlint-cli2 settings. The toolkit image has the CLI, and VS Code's
+// markdownlint extension reads this file too. Run it from the repo root:
+//   docker compose run --rm -T toolkit markdownlint-cli2
+// Start from the default rules, and turn off only the ones that fight the
+// repo's conventions, each with its reason.
+{
+  "config": {
+    "default": true,
+
+    // Prose isn't wrapped: one paragraph is one line.
+    "MD013": false,
+
+    // Table column alignment is style, and Markdown tables read fine without it.
+    "MD060": false,
+
+    // Designs reuse headings like "[Flow]" in both of a D2's parts, so only
+    // headings under the same parent must differ.
+    "MD024": { "siblings_only": true }
+  },
+
+  "globs": [
+    "**/*.md"
+  ],
+
+  // plans/ is gitignored scratch. Skills follow Claude Code's format, with
+  // frontmatter and no top-level heading. A CLAUDE.md is one @AGENTS.md import.
+  "ignores": [
+    "plans/**",
+    ".claude/**",
+    "**/CLAUDE.md",
+    "**/.terraform/**",
+    "ansible/collections/**"
+  ]
+}

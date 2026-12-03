@@ -1,0 +1,71 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Bash(security find-generic-password *)",
+      "Bash(security find-internet-password *)",
+      "Bash(security dump-keychain *)",
+      "Bash(terraform)",
+      "Bash(terraform *)",
+      "Bash(docker compose * terraform apply)",
+      "Bash(docker compose * terraform apply *)",
+      "Bash(docker compose * terraform * apply)",
+      "Bash(docker compose * terraform * apply *)",
+      "Bash(docker compose * terraform destroy)",
+      "Bash(docker compose * terraform destroy *)",
+      "Bash(docker compose * terraform * destroy)",
+      "Bash(docker compose * terraform * destroy *)",
+      "Bash(docker compose * ansible-vault decrypt *)",
+      "Bash(docker compose * ansible-vault view *)",
+      "Bash(docker compose * terraform state mv *)",
+      "Bash(docker compose * terraform state rm *)",
+      "Bash(docker compose * terraform state push *)",
+      "Bash(docker compose * terraform import *)",
+      "Bash(docker compose * terraform taint *)",
+      "Bash(docker compose * terraform untaint *)",
+      "Bash(docker compose * terraform force-unlock *)"
+    ],
+    "allow": [
+      "Bash(docker compose ps)",
+      "Bash(docker compose ps *)",
+      "Bash(docker compose run --rm * terraform fmt *)",
+      "Bash(docker compose run --rm * terraform init -backend=false)",
+      "Bash(docker compose run --rm * terraform init -backend=false *)",
+      "Bash(docker compose run --rm * terraform validate)",
+      "Bash(docker compose run --rm * terraform validate *)",
+      "Bash(docker compose run --rm * terraform version)",
+      "Bash(docker compose run --rm * ansible-lint)",
+      "Bash(docker compose run --rm * ansible-lint *)",
+      "Bash(docker compose run --rm * ansible-playbook --syntax-check *)",
+      "Bash(docker compose run --rm * yamllint *)",
+      "Bash(docker compose run --rm * markdownlint-cli2)",
+      "Bash(docker compose run --rm * markdownlint-cli2 *)",
+      "Bash(docker compose run --rm * lychee *)",
+      "Bash(docker compose run --rm * shellcheck *)",
+      "Bash(docker compose run --rm * shfmt -d *)",
+      "Bash(docker compose run --rm * bash -n *)",
+      "Bash(docker compose run --rm * python3 .claude/skills/write-design/scripts/count-words.py *)",
+      "Bash(docker compose run --rm * python3 .claude/skills/plain-english/scripts/check_prose.py *)",
+      "Bash(docker compose run --rm * python3 .claude/skills/open-pr/scripts/check-pr.py *)",
+      "Bash(docker compose run --rm -T toolkit python3 .claude/skills/skill-triggers/scripts/list_triggers.py)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/require-design-prereqs.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  }
+}

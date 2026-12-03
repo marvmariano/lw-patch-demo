@@ -1,0 +1,33 @@
+{
+  "name": "lw-patch-demo-toolkit",
+  // The container is the `toolkit` service in the root docker-compose.yml, so VS Code
+  // gets the same image, mounts and .env as `docker compose run --rm toolkit <cmd>`.
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "toolkit",
+  "workspaceFolder": "/workspaces/lw-patch-demo",
+  // The service has no long-running command, so VS Code supplies its own to keep the
+  // container up while a window is attached.
+  "overrideCommand": true,
+  // Stop the container when the last VS Code window on it closes (docs/decisions.md DEC-9).
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "editorconfig.editorconfig",
+        "ms-azuretools.vscode-docker",
+        "eamodio.gitlens",
+        "shd101wyy.markdown-preview-enhanced",
+        "rooveterinaryinc.roo-cline",
+        "hashicorp.terraform",
+        "redhat.ansible",
+        "redhat.vscode-yaml",
+        "timonwong.shellcheck",
+        "mkhl.shfmt"
+      ],
+      "settings": {
+        "git.enableSmartCommit": true,
+        "git.confirmSync": false
+      }
+    }
+  }
+}

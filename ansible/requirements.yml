@@ -1,0 +1,4 @@
+---
+# Collections, pinned to exact versions. Install from ansible/:
+#   ansible-galaxy collection install -r requirements.yml
+collections: []

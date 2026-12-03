@@ -24,3 +24,4 @@ One row per capability, in alphabetical order. Link each document that exists wi
 | Capability | D1 - Proposal | D2 - Design |
 |---|---|---|
 | Host baseline | [D1 - Host Baseline](./pm-host-baseline/d1-pm-host-baseline.md): Approved | [D2 - Host Baseline](./pm-host-baseline/d2-pm-host-baseline.md): Approved |
+| Web pool patching | [D1 - Web Pool Patching](./web-pool-patching/d1-web-pool-patching.md): Approved | None |

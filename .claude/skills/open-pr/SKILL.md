@@ -54,7 +54,7 @@ A reviewer should understand from the description what the PR does, why it is bu
 
 ## 4. Write the title
 
-- **The ticket key comes first** when the PR has a Jira ticket: `[KEY-123] Add the private subnets` (How We Design, "Jira and the design URL"). The reviewer finds the ticket, and the design it carries out, from the title. Put several keys side by side: `[KEY-123][KEY-124]`. A PR that changes only the repo's own tooling or docs often has no ticket, and then the title has no key.
+- **The ticket key comes first** when the PR has a Jira ticket: `[KEY-123] Add the private subnets` (How We Design, "Jira and the design URL"). The reviewer finds the ticket, and the design it carries out, from the title. Put several keys side by side: `[KEY-123][KEY-124]`. **A PR with no Jira ticket uses its own number as the key:** `[PR-123] Add the private subnets` (DEC-11). GitHub numbers a PR only when it creates it, so step 7 creates the PR with the bare title and then adds the key.
 - Then start with a verb that says what the PR does, such as Add, Run, Drop or Fix, in sentence case: `Run each tool command in a throwaway container`.
 - Keep it to 72 characters including the key, with no full stop. For a single-commit PR, the commit subject usually fits.
 
@@ -121,7 +121,7 @@ Read `.claude/skills/plain-english/SKILL.md` before writing, and follow its rule
    docker compose run --rm -T toolkit python3 .claude/skills/open-pr/scripts/check-pr.py --title "<title>" plans/pr-description.md
    ```
 
-   Add `--no-ticket` for a PR with no Jira ticket. Without it, the checker requires the key at the start of the title. Fix every `ERROR`. For each `CHECK`, rewrite the line, or keep it only if the flagged word is the plain, literal one, such as "a lock held for the transaction".
+   For a PR with no Jira ticket, check the bare title with `--no-ticket`, because its `[PR-<n>]` key doesn't exist yet. Without it, the checker requires the key at the start of the title. Fix every `ERROR`. For each `CHECK`, rewrite the line, or keep it only if the flagged word is the plain, literal one, such as "a lock held for the transaction".
 2. Reread the body as a reviewer from another team would. Rewrite any sentence that needs a second read.
 3. Show the person the title and body. Opening a PR notifies the team, so create it only once they agree, unless they already said to open it without showing them.
 4. Create it, adding `--draft` only if they asked for a draft. Don't request reviewers, add labels or assign anyone unless asked:
@@ -130,7 +130,13 @@ Read `.claude/skills/plain-english/SKILL.md` before writing, and follow its rule
    .devcontainer/in-container.sh gh pr create --base <base> --head <branch> --title "<title>" --body-file plans/pr-description.md
    ```
 
-5. Check that no attribution went in, and report the PR's link:
+5. **With no Jira ticket, add the PR's number to the title.** `gh pr create` prints the PR's link, which ends in its number:
+
+   ```bash
+   .devcontainer/in-container.sh gh api -X PATCH 'repos/{owner}/{repo}/pulls/<n>' -f title="[PR-<n>] <title>" --jq .title
+   ```
+
+6. Check that no attribution went in, and report the PR's link:
 
    ```bash
    .devcontainer/in-container.sh gh api 'repos/{owner}/{repo}/pulls/<n>' --jq .body | grep -inE 'generated with|co-authored-by' || echo "no attribution"
@@ -143,7 +149,7 @@ Read `.claude/skills/plain-english/SKILL.md` before writing, and follow its rule
 - Fetch the current body first: `.devcontainer/in-container.sh gh api 'repos/{owner}/{repo}/pulls/<n>' --jq .body > plans/pr-description.md`.
 - Change only what became wrong. Don't add what a review round changed, because the reviewer reads that in the diff and the thread. Run the checker again.
 - **Description:** `.devcontainer/in-container.sh gh api -X PATCH 'repos/{owner}/{repo}/pulls/<n>' -F body=@plans/pr-description.md --jq .html_url`.
-- **Title:** `.devcontainer/in-container.sh gh api -X PATCH 'repos/{owner}/{repo}/pulls/<n>' -f title="<title>" --jq .html_url`.
+- **Title:** `.devcontainer/in-container.sh gh api -X PATCH 'repos/{owner}/{repo}/pulls/<n>' -f title="<title>" --jq .html_url`. Keep the title's `[KEY-123]` or `[PR-<n>]` key.
 
 ## When it fails
 

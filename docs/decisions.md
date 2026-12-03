@@ -154,6 +154,34 @@ How this repository and its toolchain work, and why. What the repository builds 
   - Evidence records from lab runs are demo output. They prove nothing about a real environment.
   - If the sandbox ever manages a real host, or the work moves into the original repository, a new entry supersedes this one.
 
+## DEC-11. A PR with no Jira ticket uses its number as its title's key
+
+- **Date:** 2026-12-02
+- **Context:**
+  - In the original repository, a PR title starts with its Jira key, such as `[KEY-123]`, and a PR with no ticket has no key.
+  - This sandbox has no Jira project (DEC-10), so none of its PR titles would have a key, and they would lose the shape the team's PR titles have.
+- **Decision:**
+  - A PR with no Jira ticket starts its title with its own number: `[PR-123] Add the private subnets`.
+  - GitHub numbers a PR only when it creates it, so the open-pr skill creates the PR with the bare title, then adds the key.
+  - Commit subjects have no key, because the PR doesn't exist yet at commit time.
+- **Consequences:**
+  - Titles keep the original repository's shape. The open-pr checker already accepts `[PR-123]` as a key, so it doesn't change.
+  - Opening a PR takes one more call, to add the key to its title.
+  - A PR with a Jira ticket uses the ticket's key, as in the original repository.
+
+## DEC-12. The engineer approves their own PRs in the sandbox
+
+- **Date:** 2026-12-02
+- **Context:**
+  - In the original repository, a teammate other than the author approves each design, and merging approves it (DEC-7).
+  - One engineer works in this sandbox, so no second person reviews its PRs.
+- **Decision:**
+  - The engineer reviews and merges their own PRs, standing in for a second approver.
+  - The engineer records each review in a PR comment, because GitHub doesn't let an author approve their own PR.
+- **Consequences:**
+  - A sandbox design is approved without a second person's judgment, so it is practice, not a reviewed design.
+  - Work that moves into the original repository goes through that repository's normal review.
+
 ## Open
 
 Deliberately deferred, as of 2026-11-19:
